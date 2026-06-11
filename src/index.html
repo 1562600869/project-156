@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Navbar - Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ========== Navbar Component ========== -->
+  <nav class="navbar" role="navigation" aria-label="Main Navigation">
+    <!-- Brand / Logo -->
+    <a href="#" class="navbar-brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="28" height="28" rx="6" fill="#6366f1"/>
+        <path d="M8 14L12 18L20 10" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      MyApp
+    </a>
+
+    <!-- Hamburger Toggle (visible on mobile) -->
+    <button class="navbar-toggle" id="navbarToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+
+    <!-- Navigation Menu -->
+    <ul class="navbar-menu" id="navbarMenu">
+      <li><a href="#" class="active">Home</a></li>
+      <li>
+        <a href="#">Products</a>
+        <ul class="navbar-dropdown">
+          <li><a href="#">Web Apps</a></li>
+          <li><a href="#">Mobile Apps</a></li>
+          <li><a href="#">API Services</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#" class="navbar-cta">Get Started</a></li>
+    </ul>
+  </nav>
+
+  <!-- Overlay for mobile menu -->
+  <div class="navbar-overlay" id="navbarOverlay"></div>
+
+  <!-- ========== Demo Page Content ========== -->
+  <main style="max-width: 800px; margin: 3rem auto; padding: 0 1.5rem;">
+    <h1 style="margin-bottom: 1rem; font-size: 2rem;">Responsive Navbar Component</h1>
+    <p style="color: #666; margin-bottom: 1.5rem;">
+      This is a live demo of the responsive navbar component. Resize the browser window to see
+      how the navbar adapts across different breakpoints.
+    </p>
+
+    <section style="margin-bottom: 2rem;">
+      <h2 style="margin-bottom: 0.5rem;">Breakpoints</h2>
+      <ul style="padding-left: 1.25rem; color: #555;">
+        <li><strong>Desktop (&gt; 1024px):</strong> Full horizontal menu with dropdown support.</li>
+        <li><strong>Tablet (768px - 1024px):</strong> Compact spacing, all items remain visible.</li>
+        <li><strong>Mobile (&lt;= 768px):</strong> Hamburger menu with slide-in panel.</li>
+        <li><strong>Small Mobile (&lt;= 480px):</strong> Full-width slide-in panel.</li>
+      </ul>
+    </section>
+
+    <section style="margin-bottom: 2rem;">
+      <h2 style="margin-bottom: 0.5rem;">Features</h2>
+      <ul style="padding-left: 1.25rem; color: #555;">
+        <li>Sticky positioning (stays at top on scroll)</li>
+        <li>Animated hamburger icon</li>
+        <li>Dropdown submenu (hover on desktop, tap on mobile)</li>
+        <li>CTA button support</li>
+        <li>Accessible (ARIA attributes, keyboard navigable)</li>
+        <li>CSS-only animations (no JS framework required)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 style="margin-bottom: 0.5rem;">How to Use</h2>
+      <p style="color: #555;">
+        See the full documentation in <code>README.md</code> for integration instructions,
+        HTML structure reference, and CSS customization guide.
+      </p>
+    </section>
+  </main>
+
+  <!-- ========== Navbar Toggle Script ========== -->
+  <script>
+    const toggle = document.getElementById("navbarToggle");
+    const menu = document.getElementById("navbarMenu");
+    const overlay = document.getElementById("navbarOverlay");
+
+    // Toggle mobile menu
+    toggle.addEventListener("click", function () {
+      const isOpen = menu.classList.toggle("open");
+      toggle.classList.toggle("active");
+      overlay.classList.toggle("active");
+      toggle.setAttribute("aria-expanded", isOpen);
+      document.body.style.overflow = isOpen ? "hidden" : "";
+    });
+
+    // Close menu when clicking overlay
+    overlay.addEventListener("click", function () {
+      menu.classList.remove("open");
+      toggle.classList.remove("active");
+      overlay.classList.remove("active");
+      toggle.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    });
+
+    // Close menu when a menu link is clicked (mobile)
+    menu.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (window.innerWidth <= 768) {
+          menu.classList.remove("open");
+          toggle.classList.remove("active");
+          overlay.classList.remove("active");
+          toggle.setAttribute("aria-expanded", "false");
+          document.body.style.overflow = "";
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
