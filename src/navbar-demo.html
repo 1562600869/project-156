@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Navbar Demo</title>
+  <link rel="stylesheet" href="navbar.css" />
+  <style>
+    /* Demo page reset */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+    }
+    .demo-content {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+    .demo-content h1 {
+      font-size: 1.75rem;
+      margin-bottom: 16px;
+    }
+    .demo-content p {
+      line-height: 1.6;
+      margin-bottom: 12px;
+      color: #555;
+    }
+    .demo-hint {
+      background: #e8f4fd;
+      border-left: 4px solid #2196f3;
+      padding: 16px 20px;
+      border-radius: 4px;
+      margin-bottom: 24px;
+      font-size: 0.9375rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== Navbar Component ========== -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <!-- Brand -->
+    <a href="#" class="navbar-brand">
+      <svg class="navbar-brand-icon" viewBox="0 0 32 32" fill="currentColor">
+        <rect x="2" y="2" width="28" height="28" rx="6" fill="#0f3460"/>
+        <text x="16" y="22" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">N</text>
+      </svg>
+      NavBrand
+    </a>
+
+    <!-- Hamburger Toggle (mobile) -->
+    <button class="navbar-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- Menu -->
+    <ul class="navbar-menu">
+      <li class="navbar-item">
+        <a href="#" class="navbar-link active">Home</a>
+      </li>
+      <li class="navbar-item">
+        <a href="#" class="navbar-link">Products</a>
+      </li>
+      <li class="navbar-item">
+        <a href="#" class="navbar-link">Solutions</a>
+      </li>
+      <li class="navbar-item">
+        <a href="#" class="navbar-link">Pricing</a>
+      </li>
+      <li class="navbar-item">
+        <a href="#" class="navbar-link">About</a>
+      </li>
+      <li class="navbar-item">
+        <a href="#" class="navbar-link">Contact</a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Page Body -->
+  <main class="demo-content">
+    <div class="demo-hint">
+      Resize the browser window to see the responsive breakpoints in action.
+      The navbar adapts at 1024px, 768px, and 480px.
+    </div>
+    <h1>Responsive Navbar Demo</h1>
+    <p>
+      This page demonstrates the responsive navbar component. The navigation bar
+      at the top of the page automatically adapts its layout based on the
+      viewport width.
+    </p>
+    <p>
+      On desktop screens (above 1024px), all menu items are displayed
+      horizontally with comfortable spacing. On tablet screens (768px–1024px),
+      spacing is reduced to fit more items. On mobile screens (below 768px), a
+      hamburger menu button appears and the menu items stack vertically in a
+      collapsible panel.
+    </p>
+    <p>
+      Click the hamburger icon on mobile to toggle the menu open and closed.
+    </p>
+  </main>
+
+  <!-- Toggle Script -->
+  <script>
+    (function () {
+      const toggle = document.querySelector('.navbar-toggle');
+      const menu = document.querySelector('.navbar-menu');
+
+      toggle.addEventListener('click', function () {
+        const isOpen = menu.classList.toggle('open');
+        toggle.classList.toggle('open', isOpen);
+        toggle.setAttribute('aria-expanded', String(isOpen));
+      });
+    })();
+  </script>
+</body>
+</html>

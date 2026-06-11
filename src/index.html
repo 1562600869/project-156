@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Navbar - Usage Documentation</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.7;
+      color: #2c3e50;
+      background: #fafafa;
+    }
+
+    /* ---------- Page Header ---------- */
+    .doc-header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: #fff;
+      padding: 60px 24px 48px;
+      text-align: center;
+    }
+    .doc-header h1 { font-size: 2.25rem; margin-bottom: 12px; }
+    .doc-header p { font-size: 1.1rem; opacity: 0.85; max-width: 600px; margin: 0 auto; }
+    .doc-header .version-badge {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 4px 14px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      font-size: 0.85rem;
+    }
+
+    /* ---------- Layout ---------- */
+    .doc-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* ---------- TOC ---------- */
+    .toc {
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 24px 32px;
+      margin-bottom: 48px;
+    }
+    .toc h2 { font-size: 1.1rem; margin-bottom: 12px; color: #555; }
+    .toc ol { padding-left: 20px; }
+    .toc li { margin-bottom: 6px; }
+    .toc a {
+      color: #0f3460;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .toc a:hover { color: #e94560; text-decoration: underline; }
+
+    /* ---------- Sections ---------- */
+    .doc-section { margin-bottom: 48px; }
+    .doc-section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e0e0e0;
+      color: #1a1a2e;
+    }
+    .doc-section h3 {
+      font-size: 1.15rem;
+      margin: 24px 0 12px;
+      color: #333;
+    }
+    .doc-section p { margin-bottom: 14px; }
+
+    /* ---------- Code Blocks ---------- */
+    pre {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      padding: 20px 24px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.875rem;
+      line-height: 1.65;
+      margin: 16px 0 20px;
+    }
+    code {
+      font-family: "SF Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+    }
+    p code, li code, td code {
+      background: #eef1f5;
+      color: #c7254e;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.875em;
+    }
+
+    /* ---------- Syntax Highlight (minimal) ---------- */
+    .hl-tag { color: #89b4fa; }
+    .hl-attr { color: #f9e2af; }
+    .hl-val { color: #a6e3a1; }
+    .hl-comment { color: #6c7086; font-style: italic; }
+
+    /* ---------- Tables ---------- */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 20px;
+      font-size: 0.925rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    th {
+      background: #f0f2f5;
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+    tr:hover td { background: #f9f9fb; }
+
+    /* ---------- Info Box ---------- */
+    .info-box {
+      background: #e8f4fd;
+      border-left: 4px solid #2196f3;
+      padding: 16px 20px;
+      border-radius: 0 6px 6px 0;
+      margin: 16px 0 20px;
+    }
+    .info-box strong { color: #1565c0; }
+
+    .warning-box {
+      background: #fff8e1;
+      border-left: 4px solid #ffa000;
+      padding: 16px 20px;
+      border-radius: 0 6px 6px 0;
+      margin: 16px 0 20px;
+    }
+    .warning-box strong { color: #e65100; }
+
+    /* ---------- Live Preview ---------- */
+    .live-preview {
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 16px 0 20px;
+    }
+    .live-preview-label {
+      background: #f0f2f5;
+      padding: 8px 16px;
+      font-size: 0.8rem;
+      color: #666;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .live-preview iframe {
+      width: 100%;
+      height: 120px;
+      border: none;
+      display: block;
+    }
+
+    /* ---------- Footer ---------- */
+    .doc-footer {
+      text-align: center;
+      padding: 32px 24px;
+      color: #999;
+      font-size: 0.85rem;
+      border-top: 1px solid #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== Header ==================== -->
+  <header class="doc-header">
+    <h1>Responsive Navbar Component</h1>
+    <p>A lightweight, mobile-friendly navigation bar built with pure HTML and CSS. No JavaScript framework required.</p>
+    <span class="version-badge">v1.0.0</span>
+  </header>
+
+  <div class="doc-container">
+
+    <!-- ==================== TOC ==================== -->
+    <nav class="toc">
+      <h2>Table of Contents</h2>
+      <ol>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#quick-start">Quick Start</a></li>
+        <li><a href="#html-structure">HTML Structure</a></li>
+        <li><a href="#css-classes">CSS Class Reference</a></li>
+        <li><a href="#breakpoints">Responsive Breakpoints</a></li>
+        <li><a href="#custom-properties">CSS Custom Properties</a></li>
+        <li><a href="#accessibility">Accessibility</a></li>
+        <li><a href="#live-demo">Live Demo</a></li>
+      </ol>
+    </nav>
+
+    <!-- ==================== 1. Overview ==================== -->
+    <section class="doc-section" id="overview">
+      <h2>1. Overview</h2>
+      <p>
+        Responsive Navbar 是一个简单、轻量的响应式导航栏组件，仅依赖纯 HTML 和 CSS 构建，并通过极少量的 JavaScript 控制移动端汉堡菜单的展开与折叠。
+      </p>
+      <p>核心特性：</p>
+      <ul>
+        <li>基于 Flexbox 的弹性布局</li>
+        <li>三级自适应断点（桌面、平板、手机）</li>
+        <li>移动端汉堡菜单，带平滑展开动画</li>
+        <li>CSS 自定义属性（Custom Properties），方便主题定制</li>
+        <li>内置无障碍（a11y）支持，使用 ARIA 属性</li>
+        <li>粘性定位（sticky），滚动时固定在页面顶部</li>
+      </ul>
+    </section>
+
+    <!-- ==================== 2. Quick Start ==================== -->
+    <section class="doc-section" id="quick-start">
+      <h2>2. Quick Start</h2>
+      <p>在您的项目中引入样式文件即可开始使用：</p>
+
+      <h3>Step 1 — 引入 CSS</h3>
+<pre><code><span class="hl-tag">&lt;link</span> <span class="hl-attr">rel=</span><span class="hl-val">"stylesheet"</span> <span class="hl-attr">href=</span><span class="hl-val">"navbar.css"</span><span class="hl-tag">&gt;</span></code></pre>
+
+      <h3>Step 2 — 添加 HTML 结构</h3>
+<pre><code><span class="hl-tag">&lt;nav</span> <span class="hl-attr">class=</span><span class="hl-val">"navbar"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;a</span> <span class="hl-attr">href=</span><span class="hl-val">"#"</span> <span class="hl-attr">class=</span><span class="hl-val">"navbar-brand"</span><span class="hl-tag">&gt;</span>MyBrand<span class="hl-tag">&lt;/a&gt;</span>
+
+  <span class="hl-tag">&lt;button</span> <span class="hl-attr">class=</span><span class="hl-val">"navbar-toggle"</span> <span class="hl-attr">aria-label=</span><span class="hl-val">"Toggle menu"</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;</span>
+  <span class="hl-tag">&lt;/button&gt;</span>
+
+  <span class="hl-tag">&lt;ul</span> <span class="hl-attr">class=</span><span class="hl-val">"navbar-menu"</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;li</span> <span class="hl-attr">class=</span><span class="hl-val">"navbar-item"</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">href=</span><span class="hl-val">"#"</span> <span class="hl-attr">class=</span><span class="hl-val">"navbar-link active"</span><span class="hl-tag">&gt;</span>Home<span class="hl-tag">&lt;/a&gt;</span>
+    <span class="hl-tag">&lt;/li&gt;</span>
+    <span class="hl-tag">&lt;li</span> <span class="hl-attr">class=</span><span class="hl-val">"navbar-item"</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">href=</span><span class="hl-val">"#"</span> <span class="hl-attr">class=</span><span class="hl-val">"navbar-link"</span><span class="hl-tag">&gt;</span>About<span class="hl-tag">&lt;/a&gt;</span>
+    <span class="hl-tag">&lt;/li&gt;</span>
+    <span class="hl-tag">&lt;li</span> <span class="hl-attr">class=</span><span class="hl-val">"navbar-item"</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">href=</span><span class="hl-val">"#"</span> <span class="hl-attr">class=</span><span class="hl-val">"navbar-link"</span><span class="hl-tag">&gt;</span>Contact<span class="hl-tag">&lt;/a&gt;</span>
+    <span class="hl-tag">&lt;/li&gt;</span>
+  <span class="hl-tag">&lt;/ul&gt;</span>
+<span class="hl-tag">&lt;/nav&gt;</span></code></pre>
+
+      <h3>Step 3 — 添加移动端 Toggle 脚本</h3>
+<pre><code><span class="hl-tag">&lt;script&gt;</span>
+  const toggle = document.querySelector('.navbar-toggle');
+  const menu = document.querySelector('.navbar-menu');
+
+  toggle.addEventListener('click', () =&gt; {
+    const isOpen = menu.classList.toggle('open');
+    toggle.classList.toggle('open', isOpen);
+    toggle.setAttribute('aria-expanded', String(isOpen));
+  });
+<span class="hl-tag">&lt;/script&gt;</span></code></pre>
+
+      <div class="info-box">
+        <strong>Note:</strong> 上述 JavaScript 仅用于在移动端（&lt;768px）切换菜单的展开/折叠状态。在桌面端菜单始终可见，无需此脚本。
+      </div>
+    </section>
+
+    <!-- ==================== 3. HTML Structure ==================== -->
+    <section class="doc-section" id="html-structure">
+      <h2>3. HTML Structure</h2>
+      <p>组件采用三层嵌套结构，层级清晰：</p>
+
+<pre><code><span class="hl-comment">&lt;!-- Layer 1: Navbar container --&gt;</span>
+<span class="hl-tag">&lt;nav</span> <span class="hl-attr">class=</span><span class="hl-val">"navbar"</span> <span class="hl-attr">role=</span><span class="hl-val">"navigation"</span><span class="hl-tag">&gt;</span>
+
+  <span class="hl-comment">&lt;!-- Layer 2a: Brand / Logo --&gt;</span>
+  <span class="hl-tag">&lt;a</span> <span class="hl-attr">class=</span><span class="hl-val">"navbar-brand"</span><span class="hl-tag">&gt;</span> ... <span class="hl-tag">&lt;/a&gt;</span>
+
+  <span class="hl-comment">&lt;!-- Layer 2b: Mobile toggle button --&gt;</span>
+  <span class="hl-tag">&lt;button</span> <span class="hl-attr">class=</span><span class="hl-val">"navbar-toggle"</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;</span>
+  <span class="hl-tag">&lt;/button&gt;</span>
+
+  <span class="hl-comment">&lt;!-- Layer 2c: Menu items --&gt;</span>
+  <span class="hl-tag">&lt;ul</span> <span class="hl-attr">class=</span><span class="hl-val">"navbar-menu"</span><span class="hl-tag">&gt;</span>
+    <span class="hl-comment">&lt;!-- Layer 3: Individual items --&gt;</span>
+    <span class="hl-tag">&lt;li</span> <span class="hl-attr">class=</span><span class="hl-val">"navbar-item"</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">class=</span><span class="hl-val">"navbar-link"</span><span class="hl-tag">&gt;</span> ... <span class="hl-tag">&lt;/a&gt;</span>
+    <span class="hl-tag">&lt;/li&gt;</span>
+  <span class="hl-tag">&lt;/ul&gt;</span>
+
+<span class="hl-tag">&lt;/nav&gt;</span></code></pre>
+
+      <h3>Structure Diagram</h3>
+      <pre><code>┌──────────────────────────────────────────────────────────────┐
+│  .navbar                                                     │
+│  ┌──────────┐  ┌────────────┐  ┌──────────────────────────┐ │
+│  │  .navbar  │  │  .navbar   │  │  .navbar-menu            │ │
+│  │  -brand   │  │  -toggle   │  │  ┌────┐┌────┐┌────┐     │ │
+│  │           │  │  (mobile)  │  │  │item││item││item│ ... │ │
+│  └──────────┘  └────────────┘  │  └────┘└────┘└────┘     │ │
+│                                 └──────────────────────────┘ │
+└──────────────────────────────────────────────────────────────┘</code></pre>
+
+      <p>各层级职责：</p>
+      <table>
+        <thead>
+          <tr><th>Layer</th><th>Element</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><code>&lt;nav class="navbar"&gt;</code></td>
+            <td>最外层容器，使用 Flexbox 横向排列子元素，启用 <code>position: sticky</code> 固定在视口顶部。</td>
+          </tr>
+          <tr>
+            <td>2a</td>
+            <td><code>&lt;a class="navbar-brand"&gt;</code></td>
+            <td>品牌区域，支持放置图标（<code>.navbar-brand-icon</code>）和文字。始终靠左显示。</td>
+          </tr>
+          <tr>
+            <td>2b</td>
+            <td><code>&lt;button class="navbar-toggle"&gt;</code></td>
+            <td>汉堡菜单按钮，仅在移动端（&lt;768px）可见。包含三个 <code>&lt;span&gt;</code> 绘制三横线图标。</td>
+          </tr>
+          <tr>
+            <td>2c</td>
+            <td><code>&lt;ul class="navbar-menu"&gt;</code></td>
+            <td>菜单列表容器。桌面端水平排列，移动端通过 <code>.open</code> 类垂直展开。</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><code>&lt;li class="navbar-item"&gt;</code> + <code>&lt;a class="navbar-link"&gt;</code></td>
+            <td>单个导航链接项。支持 <code>.active</code> 类标识当前页面。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== 4. CSS Classes ==================== -->
+    <section class="doc-section" id="css-classes">
+      <h2>4. CSS Class Reference</h2>
+      <table>
+        <thead>
+          <tr><th>Class Name</th><th>Element</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>.navbar</code></td>
+            <td><code>&lt;nav&gt;</code></td>
+            <td>导航栏主容器。Flexbox 布局，<code>sticky</code> 定位。</td>
+          </tr>
+          <tr>
+            <td><code>.navbar-brand</code></td>
+            <td><code>&lt;a&gt;</code></td>
+            <td>品牌 / Logo 区域。</td>
+          </tr>
+          <tr>
+            <td><code>.navbar-brand-icon</code></td>
+            <td><code>&lt;img&gt;</code> / <code>&lt;svg&gt;</code></td>
+            <td>品牌图标，默认 32&times;32px。</td>
+          </tr>
+          <tr>
+            <td><code>.navbar-toggle</code></td>
+            <td><code>&lt;button&gt;</code></td>
+            <td>汉堡菜单按钮，仅移动端可见。</td>
+          </tr>
+          <tr>
+            <td><code>.navbar-toggle.open</code></td>
+            <td><code>&lt;button&gt;</code></td>
+            <td>汉堡按钮展开状态，三横线变为 &times; 号。</td>
+          </tr>
+          <tr>
+            <td><code>.navbar-menu</code></td>
+            <td><code>&lt;ul&gt;</code></td>
+            <td>菜单项列表容器。</td>
+          </tr>
+          <tr>
+            <td><code>.navbar-menu.open</code></td>
+            <td><code>&lt;ul&gt;</code></td>
+            <td>移动端展开状态（配合 JS toggle）。</td>
+          </tr>
+          <tr>
+            <td><code>.navbar-item</code></td>
+            <td><code>&lt;li&gt;</code></td>
+            <td>单个菜单项的包裹层。</td>
+          </tr>
+          <tr>
+            <td><code>.navbar-link</code></td>
+            <td><code>&lt;a&gt;</code></td>
+            <td>导航链接，带 hover 和 active 状态样式。</td>
+          </tr>
+          <tr>
+            <td><code>.navbar-link.active</code></td>
+            <td><code>&lt;a&gt;</code></td>
+            <td>标记当前激活 / 选中的菜单项。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== 5. Breakpoints ==================== -->
+    <section class="doc-section" id="breakpoints">
+      <h2>5. Responsive Breakpoints</h2>
+      <p>
+        组件定义了三个自适应断点，覆盖主流设备。布局会在各断点自动切换，无需额外配置。
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Breakpoint</th>
+            <th>Viewport</th>
+            <th>Layout Behavior</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Desktop</strong></td>
+            <td>&gt; 1024px</td>
+            <td>
+              菜单项水平排列，间距宽松（<code>gap: 4px</code>，<code>padding: 8px 16px</code>）。汉堡按钮隐藏。品牌和菜单在同一行内左右分布。
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Tablet</strong></td>
+            <td>768px – 1024px</td>
+            <td>
+              菜单仍为水平排列，但间距和字号缩小（<code>gap: 2px</code>，<code>font-size: 0.875rem</code>，<code>padding: 8px 12px</code>），以适应较窄视口。汉堡按钮隐藏。
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Mobile</strong></td>
+            <td>&lt; 768px</td>
+            <td>
+              汉堡按钮显示，菜单默认折叠隐藏。点击按钮后菜单垂直展开，菜单项全宽显示，字号增大（<code>font-size: 1rem</code>），点击区域加大（<code>padding: 12px 16px</code>）以利触控。
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Small Mobile</strong></td>
+            <td>&lt; 480px</td>
+            <td>
+              在 Mobile 基础上进一步调整：品牌字号缩小至 <code>1.1rem</code>，品牌图标缩至 28&times;28px，菜单项点击区域加大（<code>padding: 14px 16px</code>）。
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Breakpoint Visual Map</h3>
+<pre><code>  480px         768px           1024px
+   │              │               │
+   ▼              ▼               ▼
+┌──────┐  ┌──────────────┐  ┌────────────────────────────────┐
+│Small │  │   Mobile     │  │     Tablet     │    Desktop    │
+│Mobile│  │ (hamburger)  │  │  (compact row) │ (full row)   │
+└──────┘  └──────────────┘  └────────────────────────────────┘
+           menu collapsed     horizontal       horizontal
+           vertical expand    reduced gap      full spacing</code></pre>
+
+      <h3>Media Query Definitions</h3>
+<pre><code><span class="hl-comment">/* Tablet: 768px – 1024px */</span>
+@media (max-width: 1024px) {
+  <span class="hl-comment">/* Reduce spacing and font size */</span>
+}
+
+<span class="hl-comment">/* Mobile: below 768px */</span>
+@media (max-width: 768px) {
+  <span class="hl-comment">/* Show hamburger, collapse menu vertically */</span>
+}
+
+<span class="hl-comment">/* Small mobile: below 480px */</span>
+@media (max-width: 480px) {
+  <span class="hl-comment">/* Further reduce brand size, enlarge touch targets */</span>
+}</code></pre>
+
+      <div class="info-box">
+        <strong>Tip:</strong> 断点阈值通过标准 CSS <code>@media</code> 查询实现，采用 <code>max-width</code> (desktop-first) 策略。如需修改断点值，直接编辑 <code>navbar.css</code> 中对应的 <code>@media</code> 规则即可。
+      </div>
+    </section>
+
+    <!-- ==================== 6. Custom Properties ==================== -->
+    <section class="doc-section" id="custom-properties">
+      <h2>6. CSS Custom Properties</h2>
+      <p>组件通过 CSS 自定义属性暴露可配置项，可在 <code>:root</code> 或任意父级元素上覆盖：</p>
+      <table>
+        <thead>
+          <tr><th>Variable</th><th>Default</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>--navbar-bg</code></td><td><code>#1a1a2e</code></td><td>导航栏背景色</td></tr>
+          <tr><td><code>--navbar-text</code></td><td><code>#e0e0e0</code></td><td>菜单链接文字颜色</td></tr>
+          <tr><td><code>--navbar-hover-bg</code></td><td><code>#16213e</code></td><td>链接 hover 背景色</td></tr>
+          <tr><td><code>--navbar-active-bg</code></td><td><code>#0f3460</code></td><td>激活链接背景色</td></tr>
+          <tr><td><code>--navbar-brand-color</code></td><td><code>#ffffff</code></td><td>品牌文字颜色</td></tr>
+          <tr><td><code>--navbar-height</code></td><td><code>60px</code></td><td>导航栏高度</td></tr>
+          <tr><td><code>--navbar-font-family</code></td><td>System font stack</td><td>字体族</td></tr>
+          <tr><td><code>--navbar-transition</code></td><td><code>all 0.3s ease</code></td><td>过渡动画时间函数</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Theme Customization Example</h3>
+<pre><code><span class="hl-comment">/* Light theme override */</span>
+:root {
+  --navbar-bg: <span class="hl-val">#ffffff</span>;
+  --navbar-text: <span class="hl-val">#333333</span>;
+  --navbar-hover-bg: <span class="hl-val">#f0f0f0</span>;
+  --navbar-active-bg: <span class="hl-val">#e0e0e0</span>;
+  --navbar-brand-color: <span class="hl-val">#1a1a2e</span>;
+}</code></pre>
+    </section>
+
+    <!-- ==================== 7. Accessibility ==================== -->
+    <section class="doc-section" id="accessibility">
+      <h2>7. Accessibility</h2>
+      <p>组件内置以下无障碍特性：</p>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Implementation</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Landmark role</td>
+            <td><code>&lt;nav role="navigation"&gt;</code> 标识导航区域</td>
+          </tr>
+          <tr>
+            <td>ARIA label</td>
+            <td><code>aria-label="Main navigation"</code> 提供屏幕阅读器描述</td>
+          </tr>
+          <tr>
+            <td>Toggle state</td>
+            <td><code>aria-expanded="true/false"</code> 动态反映菜单展开状态</td>
+          </tr>
+          <tr>
+            <td>Button label</td>
+            <td><code>aria-label="Toggle menu"</code> 为汉堡按钮提供可读文本</td>
+          </tr>
+          <tr>
+            <td>Keyboard nav</td>
+            <td>原生 <code>&lt;a&gt;</code> 和 <code>&lt;button&gt;</code> 元素支持 Tab 键导航和 Enter 键激活</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== 8. Live Demo ==================== -->
+    <section class="doc-section" id="live-demo">
+      <h2>8. Live Demo</h2>
+      <p>以下嵌入了完整的导航栏示例，也可以直接在浏览器中打开 <code>navbar-demo.html</code> 查看。</p>
+      <div class="live-preview">
+        <div class="live-preview-label">Live Preview</div>
+        <iframe src="navbar-demo.html" title="Navbar live demo"></iframe>
+      </div>
+      <p>
+        调整浏览器窗口宽度可观察导航栏在不同断点下的自适应变化。
+      </p>
+    </section>
+
+  </div>
+
+  <footer class="doc-footer">
+    Responsive Navbar Component Documentation &mdash; v1.0.0
+  </footer>
+</body>
+</html>
